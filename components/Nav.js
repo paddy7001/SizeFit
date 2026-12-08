@@ -5,12 +5,13 @@ import { usePathname } from 'next/navigation';
 
 const P = {
   home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  latest: 'M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z',
   try: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',
   track: 'M3 20h18M6 16l4-5 4 3 5-8',
   tools: 'M4 6h16M4 12h16M4 18h16M8 4v4M15 10v4M10 16v4',
   brands: 'M4 7h16v12H4zM9 7V4h6v3',
 };
-const L = [['/dashboard', 'Home', 'home'], ['/try', 'Try it', 'try'], ['/history', 'Track', 'track'], ['/tools', 'Tools', 'tools'], ['/for-brands', 'Brands', 'brands']];
+const L = [['/dashboard', 'Home', 'home'], ['/latest', 'Latest', 'latest'], ['/try', 'Try it', 'try'], ['/history', 'Track', 'track'], ['/tools', 'Tools', 'tools'], ['/for-brands', 'Brands', 'brands']];
 
 export default function Nav() {
   const path = usePathname();
@@ -42,7 +43,7 @@ export default function Nav() {
         </div>
       </div>
     </header>
-    <nav className="site-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav className="site-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t pb-[env(safe-area-inset-bottom)] md:hidden">
       {L.map(([href, label, icon]) => <Link key={href} href={href} className={`flex flex-col items-center gap-1 py-2.5 text-[11px] ${active(href) ? 'text-accent' : 'text-black/60'}`}>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[icon]} /></svg>{label}
       </Link>)}
