@@ -28,7 +28,7 @@ export default function Nav() {
   };
   const active = href => path === href || (href !== '/dashboard' && path.startsWith(`${href}/`));
   return <>
-    <header className="sticky top-0 z-30 border-b border-black/10 bg-white/90 backdrop-blur">
+    <header className="site-header sticky top-0 z-30 border-b backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
         <Link href="/dashboard" className="text-xl font-black tracking-tight">SizeFit<span className="text-accent">.</span></Link>
         <nav className="hidden items-center gap-6 text-sm md:flex">
@@ -42,7 +42,7 @@ export default function Nav() {
         </div>
       </div>
     </header>
-    <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-black/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav className="site-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t pb-[env(safe-area-inset-bottom)] md:hidden">
       {L.map(([href, label, icon]) => <Link key={href} href={href} className={`flex flex-col items-center gap-1 py-2.5 text-[11px] ${active(href) ? 'text-accent' : 'text-black/60'}`}>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[icon]} /></svg>{label}
       </Link>)}

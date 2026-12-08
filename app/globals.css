@@ -34,6 +34,13 @@ h1, h2, h3 { font-family: "Arial Narrow", Impact, sans-serif; font-stretch: cond
 #share-card .text-black, #share-card [class*="text-black/"] { color: #111 !important; }
 .bg-accent.text-black { color: #0b0b0c !important; }
 select option { background: var(--panel); color: var(--foreground); }
+.site-header, .site-bottom-nav { background: #0b0b0c !important; border-color: #ffffff24 !important; }
+.site-header { color: #fff !important; }
+.site-header .text-black, .site-header .text-white, .site-bottom-nav .text-black { color: #fff !important; }
+.site-header [class*="text-black/"], .site-header [class*="text-white/"], .site-bottom-nav [class*="text-black/"] { color: #a8a8b0 !important; }
+.site-header .text-accent, .site-bottom-nav .text-accent { color: #d7ff3a !important; }
+.site-header .btn-ghost { border-color: #ffffff24 !important; color: #fff !important; }
+.site-header .btn-ghost:hover { border-color: #d7ff3a !important; }
 
 @layer components {
   .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition active:scale-95 disabled:opacity-40; background: var(--accent); color: #0b0b0c; text-transform: uppercase; }
