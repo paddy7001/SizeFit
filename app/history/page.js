@@ -15,11 +15,11 @@ function Chart({ data }) {
   const line = k => data.map((d, i) => `${x(i)},${y(d[k])}`).join(' ');
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Chest and waist over time">
-      {[['chest', '#000'], ['waist', '#FF4D00']].map(([k, c]) => (
+      {[['chest', '#D7FF3A'], ['waist', '#A8A8B0']].map(([k, c]) => (
         <g key={k}><polyline points={line(k)} fill="none" stroke={c} strokeWidth="2.5" strokeLinejoin="round" />
           {data.map((d, i) => <g key={i}><circle cx={x(i)} cy={y(d[k])} r="4" fill={c} /><text x={x(i)} y={y(d[k]) - 9} fontSize="11" textAnchor="middle" fill={c}>{d[k]}</text></g>)}</g>
       ))}
-      {data.map((d, i) => <text key={i} x={x(i)} y={H - 10} fontSize="11" textAnchor="middle" fill="#00000099">{fmt(d.date)}</text>)}
+      {data.map((d, i) => <text key={i} x={x(i)} y={H - 10} fontSize="11" textAnchor="middle" fill="#a8a8b0">{fmt(d.date)}</text>)}
     </svg>
   );
 }
@@ -52,7 +52,7 @@ export default function History() {
       <h1 className="text-5xl font-semibold">Fit tracker.</h1>
       <p className="mt-2 text-black/60">Update your measurements and watch your sizes move.</p>
       <div className="card mt-8">
-        <div className="mb-2 flex gap-4 text-xs"><span className="flex items-center gap-1"><i className="inline-block h-2 w-4 bg-black" />Chest</span><span className="flex items-center gap-1"><i className="inline-block h-2 w-4 bg-accent" />Waist</span></div>
+        <div className="mb-2 flex gap-4 text-xs"><span className="flex items-center gap-1"><i className="inline-block h-2 w-4 bg-accent" />Chest</span><span className="flex items-center gap-1"><i className="inline-block h-2 w-4 bg-white" />Waist</span></div>
         <Chart data={history} />
       </div>
       <div className="mt-6 space-y-3">

@@ -4,6 +4,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useProfile } from '@/lib/useProfile';
 import { BRANDS, CATEGORIES, getChart, getProducts, getRecommendedSize } from '@/lib/sizeData';
 
+const WISH_KEY = 'sizefit.wish';
+
 function TryInner() {
   const sp = useSearchParams();
   const router = useRouter();
@@ -25,6 +27,12 @@ function TryInner() {
   const mid = r => (r[key][0] + r[key][1]) / 2;
   const altRow = alt && chart.find(r => r.size === alt);
   const diff = altRow ? Math.round(mid(altRow) - mid(rec.row)) : 0;
+  const saveWishlist = () => {
+    const saved = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+    const item = { id: `${brand}-${cat}-${prod.name}`, brand, category: cat, product: prod.name, price: prod.price, url: '', size: rec.size };
+    if (!saved.some(x => x.id === item.id)) localStorage.setItem(WISH_KEY, JSON.stringify([...saved, item]));
+    window.dispatchEvent(new Event('sizefit:wishlist'));
+  };
 
   return (
     <div className="rise">
@@ -48,6 +56,7 @@ function TryInner() {
               <div className="mt-1 flex items-end justify-between"><span key={rec.size + brand} className="rise text-7xl font-semibold text-accent">{rec.size}</span><span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-black">{rec.score}% {rec.label}</span></div>
               <p className="mt-3 text-sm text-white/70">{rec.reason}</p>
             </div>
+            <button type="button" onClick={saveWishlist} className="btn-ghost mt-4 w-full">♡ Save to wishlist</button>
           </div>
         </div>
 

@@ -1,17 +1,50 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@layer base {
-  body { @apply bg-white text-black antialiased; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.01em; }
-  h1, h2, h3 { letter-spacing: -0.04em; }
+
+:root {
+  color-scheme: dark;
+  --page: #0b0b0c;
+  --panel: #17171a;
+  --foreground: #fff;
+  --muted: #a8a8b0;
+  --border: #ffffff24;
+  --accent: #d7ff3a;
 }
+html.theme-light { color-scheme: light; --page: #f7f7f3; --panel: #fff; --foreground: #141414; --muted: #65656b; --border: #14141424; --accent: #759400; }
+html { background: var(--page); }
+body { @apply antialiased; background: var(--page); color: var(--foreground); font-family: Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: "Arial Narrow", Impact, sans-serif; font-stretch: condensed; letter-spacing: -.035em; text-transform: uppercase; }
+::selection { background: var(--accent); color: #0b0b0c; }
+
+/* Translate the existing Tailwind light utility palette into the demo's dark UI. */
+.bg-white { background-color: var(--page) !important; }
+.bg-black { background-color: var(--panel) !important; }
+.text-black { color: var(--foreground) !important; }
+.text-white { color: var(--foreground) !important; }
+[class*="text-black/"] { color: var(--muted) !important; }
+[class*="text-white/"] { color: var(--muted) !important; }
+[class*="border-black/"] { border-color: var(--border) !important; }
+[class*="border-white/"] { border-color: var(--border) !important; }
+[class*="divide-black/"] > :not([hidden]) ~ :not([hidden]) { border-color: var(--border) !important; }
+[class*="bg-black/"] { background-color: #ffffff0c !important; }
+.from-neutral-100 { --tw-gradient-from: #252529 var(--tw-gradient-from-position) !important; }
+.to-neutral-300 { --tw-gradient-to: #111113 var(--tw-gradient-to-position) !important; }
+.share-card { background: #fff; color: #111; }
+#share-card .text-black, #share-card [class*="text-black/"] { color: #111 !important; }
+.bg-accent.text-black { color: #0b0b0c !important; }
+select option { background: var(--panel); color: var(--foreground); }
+
 @layer components {
-  .btn { @apply inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-medium text-white transition hover:bg-accent active:scale-95 disabled:opacity-40; }
-  .btn-ghost { @apply inline-flex items-center justify-center rounded-full border border-black/15 px-5 py-2.5 text-sm font-medium transition hover:border-black active:scale-95; }
-  .input { @apply w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base outline-none transition focus:border-black focus:ring-2 focus:ring-accent/30; }
-  .card { @apply rounded-2xl border border-black/10 bg-white p-5; }
-  .chip { @apply rounded-full border border-black/15 px-4 py-2 text-sm transition hover:border-black; }
-  .chip-on { @apply border-black bg-black text-white; }
+  .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition active:scale-95 disabled:opacity-40; background: var(--accent); color: #0b0b0c; text-transform: uppercase; }
+  .btn:hover { filter: brightness(.92); }
+  .btn-ghost { @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-95; border: 1px solid var(--border); color: var(--foreground); }
+  .btn-ghost:hover, .chip:hover { border-color: var(--accent); }
+  .input { @apply w-full rounded-xl px-4 py-3 text-base outline-none transition; border: 1px solid var(--border); background: var(--panel); color: var(--foreground); }
+  .input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px #d7ff3a30; }
+  .card { @apply rounded-2xl p-5; border: 1px solid var(--border); background: var(--panel); }
+  .chip { @apply rounded-full px-4 py-2 text-sm transition; border: 1px solid var(--border); color: var(--foreground); }
+  .chip-on { border-color: var(--accent); background: var(--accent); color: #0b0b0c; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }

@@ -7,7 +7,7 @@ import { BRANDS, CATEGORIES, FITS, getRecommendedSize, completeness } from '@/li
 
 export default function Dashboard() {
   const router = useRouter();
-  const { loading, profile: p } = useProfile();
+  const { loading, profile: p, history, update } = useProfile();
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('tshirt');
   useEffect(() => { if (!loading && !p) router.replace('/onboarding'); }, [loading, p, router]);
@@ -26,12 +26,12 @@ export default function Dashboard() {
         </div>
         <dl className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-5">
           {[['Height', p.height], ['Chest', p.chest], ['Waist', p.waist], ['Shoulder', p.shoulder]].map(([k, v]) => <div key={k}><dt className="text-xs text-white/55">{k}</dt><dd className="text-3xl font-semibold">{v}<span className="text-sm font-normal text-white/55"> cm</span></dd></div>)}
-          <div><dt className="text-xs text-white/55">Fit</dt><dd className="text-xl font-semibold">{fitName}</dd></div>
+          <div><dt className="text-xs text-white/55">Fit preference</dt><dd className="mt-1"><select aria-label="Fit preference" className="rounded-lg border border-white/20 bg-transparent px-2 py-1 text-sm text-white" value={p.fit} onChange={e => update({ ...p, fit: e.target.value }, history)}>{FITS.map(x => <option className="bg-black text-white" key={x.id} value={x.id}>{x.name}</option>)}</select></dd></div>
         </dl>
         <div className="mt-6 flex items-center gap-3 text-xs text-white/60"><div className="h-1 flex-1 rounded bg-white/15"><div className="h-1 rounded bg-accent" style={{ width: `${pct}%` }} /></div>{pct}% complete</div>
       </div>
 
-      <h2 className="mt-12 text-4xl font-semibold">My sizes</h2>
+      <div className="mt-12 flex items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Your fit profile</p><h2 className="mt-1 text-4xl font-semibold">My sizes</h2></div><Link href="/tools" className="btn-ghost hidden sm:inline-flex">Open tools →</Link></div>
       <input className="input mt-5" type="search" placeholder="Search a brand" value={q} onChange={e => setQ(e.target.value)} aria-label="Search brands" />
       <div className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1">
         {CATEGORIES.map(c => <button key={c.id} type="button" onClick={() => setCat(c.id)} className={`chip shrink-0 ${cat === c.id ? 'chip-on' : ''}`}>{c.name}</button>)}
@@ -59,7 +59,7 @@ export default function Dashboard() {
               <tbody>{rows.map(({ b, r }) => (
                 <tr key={b.id} className="border-b border-black/5 last:border-0">
                   <td className="p-4 font-medium">{b.name}</td><td className="p-4 text-2xl font-semibold">{r.size}</td>
-                  <td className="p-4"><span className={`rounded-full px-3 py-1 text-xs ${r.score >= 88 ? 'bg-black text-white' : 'bg-accent text-white'}`}>{r.score}% {r.label}</span></td>
+                  <td className="p-4"><span className={`rounded-full px-3 py-1 text-xs ${r.score >= 88 ? 'bg-black text-white' : 'bg-accent text-black'}`}>{r.score}% {r.label}</span></td>
                   <td className="p-4 text-black/60">{r.reason}</td>
                 </tr>))}</tbody>
             </table>
