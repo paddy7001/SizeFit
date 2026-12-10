@@ -9,9 +9,8 @@ const P = {
   try: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',
   track: 'M3 20h18M6 16l4-5 4 3 5-8',
   tools: 'M4 6h16M4 12h16M4 18h16M8 4v4M15 10v4M10 16v4',
-  brands: 'M4 7h16v12H4zM9 7V4h6v3',
 };
-const L = [['/dashboard', 'Home', 'home'], ['/shop', "Shopper's Bay", 'shop'], ['/try', 'Try it', 'try'], ['/history', 'Track', 'track'], ['/tools', 'Tools', 'tools'], ['/for-brands', 'Brands', 'brands']];
+const L = [['/dashboard', 'Home', 'home'], ['/shop', "Shopper's Bay", 'shop'], ['/try', 'Try it', 'try'], ['/history', 'Track', 'track'], ['/tools', 'Tools', 'tools']];
 
 function ThemeIcon() {
   return <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
