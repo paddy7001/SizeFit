@@ -41,6 +41,36 @@ select option { background: var(--panel); color: var(--foreground); }
 .site-header .text-accent, .site-bottom-nav .text-accent { color: #d7ff3a !important; }
 .site-header .btn-ghost { border-color: #ffffff24 !important; color: #fff !important; }
 .site-header .btn-ghost:hover { border-color: #d7ff3a !important; }
+.shop-surface { color: #fff !important; }
+.shop-surface .text-white { color: #fff !important; }
+.shop-surface [class*="text-white/"] { color: #a8a8b0 !important; }
+.shop-surface .text-accent { color: var(--accent) !important; }
+html.theme-light .shop-surface { background-color: var(--panel) !important; color: var(--foreground) !important; }
+html.theme-light .shop-surface .text-white { color: var(--foreground) !important; }
+html.theme-light .shop-surface [class*="text-white/"] { color: var(--muted) !important; }
+html.theme-light .shop-surface .text-accent { color: var(--accent) !important; }
+
+/* From Uiverse.io by aadium - https://uiverse.io/aadium/rotten-lionfish-99
+   MIT License, Copyright (c) aadium (Aadi Umrani), aadium (Aadi Umrani) */
+.sf-uiverse-card {
+  box-sizing: border-box; width: 100%; max-width: 260px; min-height: 390px; margin: 0 auto;
+  padding: 18px; border-radius: 24px; background: #111113; color: #f7f2f5;
+  box-shadow: 0 18px 48px #0006; display: flex; flex-direction: column; align-items: center;
+}
+.sf-uiverse-image { width: 100%; height: 190px; display: grid; place-items: center; border-radius: 16px; background: radial-gradient(circle at 50% 45%, #c724642c, #202024 70%); overflow: hidden; }
+.sf-uiverse-image svg { width: 146px; height: 170px; filter: drop-shadow(0 12px 12px #0007); }
+.sf-uiverse-title { align-self: flex-start; margin: 16px 0 3px; font: 700 19px/1.2 Arial,sans-serif; letter-spacing: -.02em; text-transform: none; }
+.sf-uiverse-price { align-self: flex-start; margin: 0; color: #c3bbc0; font-size: 12px; }
+.sf-uiverse-sizes { width: 100%; display: flex; justify-content: space-between; gap: 5px; border: 0; padding: 0; margin: 14px 0; }
+.sf-uiverse-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.sf-uiverse-size { position: relative; cursor: pointer; }
+.sf-uiverse-size input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sf-uiverse-size span { display: grid; min-width: 34px; height: 30px; place-items: center; border: 1px solid #ffffff35; border-radius: 8px; color: #d5cdd2; font: 600 11px Arial,sans-serif; transition: .2s ease; }
+.sf-uiverse-size input:checked + span { border-color: #ff6d00; background: #ff6d00; color: #181311; }
+.sf-uiverse-size input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+.sf-uiverse-shop { width: 100%; margin-top: auto; min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; background: #c72464; color: #fff; font: 700 12px Arial,sans-serif; transition: .2s ease; }
+.sf-uiverse-shop:hover { background: #e73c7a; transform: translateY(-1px); box-shadow: 0 8px 22px #c7246455; }
+.sf-uiverse-shop:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 @layer components {
   .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition active:scale-95 disabled:opacity-40; background: var(--accent); color: #0b0b0c; text-transform: uppercase; }
