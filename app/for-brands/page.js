@@ -1,11 +1,6 @@
 'use client';
 import { useState } from 'react';
 
-const SNIPPET = `<script src="https://cdn.sizefit.app/widget.js" async></script>
-<div id="sizefit-widget"
-     data-brand="YOUR_BRAND_ID"
-     data-product="SKU-1042"
-     data-category="tshirt"></div>`;
 const BENEFITS = [
   ['Fewer returns', 'Shoppers see their size before they buy, so the wrong-size parcel never ships.'],
   ['Higher conversion', 'Confidence at the size selector turns hesitant browsers into buyers.'],
@@ -14,11 +9,9 @@ const BENEFITS = [
 const PLANS = [['Starter', '$99', '/mo', ['Up to 10,000 widget views', '1 size chart per category', 'Email support']], ['Growth', '$299', '/mo', ['Up to 100,000 widget views', 'Unlimited size charts', 'Returns analytics dashboard']], ['Enterprise', 'Custom', '', ['Unlimited views', 'API and SSO', 'Dedicated success manager']]];
 
 export default function ForBrands() {
-  const [copied, setCopied] = useState(false);
   const [plan, setPlan] = useState('');
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
-  const copy = async () => { try { await navigator.clipboard.writeText(SNIPPET); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); } };
   const pick = p => { setPlan(p); setSent(false); setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 50); };
 
   return (
@@ -31,14 +24,6 @@ export default function ForBrands() {
       <div className="mt-20 grid gap-4 md:grid-cols-3">
         {BENEFITS.map(([t, d], i) => <div key={t} className="card"><h2 className="text-2xl font-semibold">{i + 1}. {t}</h2><p className="mt-3 text-sm text-black/60">{d}</p></div>)}
       </div>
-
-      <section className="mt-20">
-        <h2 className="text-4xl font-semibold">Embed in two minutes</h2>
-        <div className="relative mt-5 rounded-2xl bg-black p-5 text-sm text-white">
-          <button type="button" onClick={copy} className="absolute right-3 top-3 rounded-full border border-white/30 px-3 py-1 text-xs transition hover:border-accent hover:text-accent">{copied ? 'Copied' : 'Copy'}</button>
-          <pre className="overflow-x-auto pr-16 leading-relaxed"><code>{SNIPPET}</code></pre>
-        </div>
-      </section>
 
       <section className="mt-20">
         <h2 className="text-4xl font-semibold">Pricing</h2>
